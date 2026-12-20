@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Айша &amp; Даулет — Қыз ұзату | 07.08.2027</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts (с поддержкой кириллицы и казахских букв) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF6F0',
+                        cream: '#F3ECE1',
+                        emerald: {
+                            DEFAULT: '#0E4234',
+                            deep: '#082A21',
+                            light: '#175C49',
+                        },
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#E3C888',
+                            dark: '#9A7835',
+                        },
+                        burgundy: '#6B1F2A',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые стили и скролл */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF6F0;
+            color: #1F2937;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Тонкий золотой скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 3px;
+        }
+
+        /* Фоновый паттерн с очень низкой прозрачностью */
+        .bg-ornament-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 12c6 0 10 4 10 10 0 5-4 8-8 8-3 0-5-2-5-4s1.5-3.5 3-3.5c1 0 2 .5 2 1.5M40 12c-6 0-10 4-10 10 0 5 4 8 8 8 3 0 5-2 5-4s-1.5-3.5-3-3.5c-1 0-2 .5-2 1.5M40 68c6 0 10-4 10-10 0-5-4-8-8-8-3 0-5 2-5 4s1.5 3.5 3 3.5c1 0 2-.5 2-1.5M40 68c-6 0-10-4-10-10 0-5 4-8 8-8 3 0 5 2 5 4s-1.5 3.5-3 3.5c-1 0-2-.5-2-1.5M12 40c0-6 4-10 10-10 5 0 8 4 8 8 0 3-2 5-4 5s-3.5-1.5-3.5-3c0-1 .5-2 1.5-2M68 40c0-6-4-10-10-10-5 0-8 4-8 8 0 3 2 5 4 5s3.5-1.5 3.5-3c0-1-.5-2-1.5-2' fill='none' stroke='%23C5A059' stroke-width='0.9' stroke-opacity='0.14'/%3E%3C/svg%3E");
+        }
+
+        /* Золотая фольга для текста */
+        .gold-text {
+            background: linear-gradient(135deg, #9A7835 0%, #E3C888 50%, #9A7835 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Золотая кнопка */
+        .btn-gold {
+            background: linear-gradient(135deg, #C5A059 0%, #D9B973 50%, #A9843B 100%);
+            color: #082A21;
+            box-shadow: 0 8px 20px -6px rgba(197, 160, 89, 0.55);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(197, 160, 89, 0.7);
+            filter: brightness(1.05);
+        }
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* ================= SPLASH SCREEN (КОНВЕРТ) ================= */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: radial-gradient(circle at center, #134E3E 0%, #082A21 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.9s ease;
+        }
+        #splash-screen.opened {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: min(88vw, 380px);
+            height: min(58vw, 250px);
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #F3ECE1;
+            border-radius: 10px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 2px #C5A059;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(180deg, #EBE1D1 0%, #F7F1E7 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+            border-top: 2px solid #C5A059;
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(197,160,89,0.08) 0%, rgba(197,160,89,0.02) 100%);
+            z-index: 2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .envelope-pocket::before,
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: #FAF6F0;
+            border-top: 1px solid rgba(197, 160, 89, 0.4);
+        }
+        .envelope-pocket::before {
+            clip-path: polygon(0 0, 50% 55%, 0 100%);
+        }
+        .envelope-pocket::after {
+            clip-path: polygon(100% 0, 50% 55%, 100% 100%);
+            background: #F3ECE1;
+        }
+        .envelope-bottom {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: #EFE7D8;
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            z-index: 2;
+            border-bottom: 2px solid #C5A059;
+        }
+
+        /* Сургучная печать */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #E6CA8A, #C5A059 55%, #8A6A2C 100%);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.5), inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s ease, opacity 0.4s ease;
+            border: 2px dashed rgba(8, 42, 33, 0.25);
+        }
+        .wax-seal-pulse {
+            animation: sealPulse 2.4s infinite ease-in-out;
+        }
+        .envelope-wrapper.open .wax-seal {
+            transform: translate(-50%, -50%) scale(1.4);
+            opacity: 0;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.4), 0 0 0 0 rgba(197,160,89,0.6); }
+            50% { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 10px 24px rgba(0,0,0,0.45), 0 0 0 14px rgba(197,160,89,0); }
+        }
+
+        /* ================= АНИМАЦИИ ПОЯВЛЕНИЯ ================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Пульсирующее кольцо для даты 7 августа */
+        .date-ring {
+            position: relative;
+        }
+        .date-ring::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #C5A059;
+            animation: ringPulse 2s infinite ease-out;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(0.95); opacity: 0.9; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* Эквалайзер на кнопке музыки */
+        .music-bar {
+            width: 2.5px;
+            background-color: #C5A059;
+            border-radius: 2px;
+            height: 6px;
+            transition: height 0.2s ease;
+        }
+        .music-playing .music-bar:nth-child(1) { animation: eq 0.8s infinite ease-in-out; }
+        .music-playing .music-bar:nth-child(2) { animation: eq 0.6s infinite ease-in-out 0.15s; }
+        .music-playing .music-bar:nth-child(3) { animation: eq 0.9s infinite ease-in-out 0.3s; }
+        @keyframes eq {
+            0%, 100% { height: 5px; }
+            50% { height: 16px; }
+        }
+
+        /* Канвас для золотых искр */
+        #sparkles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Декоративные уголки карточек */
+        .ornament-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            box-shadow: 0 15px 35px -15px rgba(14, 66, 52, 0.12);
+        }
+    </style>
+</head>
+<body class="locked bg-ornament-pattern antialiased">
+
+    <!-- Канвас для плавно падающих золотых лепестков и искр -->
+    <canvas id="sparkles-canvas"></canvas>
+
+    <!-- ================= ЭКРАН-ОТКРЫТКА (КОНВЕРТ) ================= -->
+    <div id="splash-screen">
+        <!-- Переключатель языка на сплэш-экране -->
+        <div class="absolute top-6 right-6 flex items-center bg-emerald-deep/70 border border-gold/50 rounded-full p-1 backdrop-blur-sm">
+            <button onclick="setLanguage('kz')" class="lang-btn-kz px-3 py-1 rounded-full text-xs font-medium transition-all duration-300 text-emerald-deep bg-gold">ҚАЗ</button>
+            <button onclick="setLanguage('ru')" class="lang-btn-ru px-3 py-1 rounded-full text-xs font-medium transition-all duration-300 text-ivory">РУС</button>
+        </div>
+
+        <!-- Верхний орнамент -->
+        <svg class="w-40 h-10 mb-6 text-gold opacity-80" viewBox="0 0 200 40" fill="none">
+            <path d="M100 20C108 10 120 10 120 20C120 28 112 30 108 24C106 21 108 18 111 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M100 20C92 10 80 10 80 20C80 28 88 30 92 24C94 21 92 18 89 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10 20H72M128 20H190" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="100" cy="20" r="3" fill="currentColor"/>
+        </svg>
+
+        <p class="font-serif italic text-gold-light text-lg sm:text-xl tracking-wide mb-2 text-center px-4" data-i18n="splash_subtitle">
+            Құрметті қонақ, сізге арналған шақыру
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ivory font-semibold tracking-wider mb-10 text-center">
+            Айша &amp; Даулет
+        </h2>
+
+        <!-- Конверт -->
+        <div id="envelope-trigger" class="envelope-wrapper" onclick="openInvitation()">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-pocket"></div>
+                <div class="envelope-bottom"></div>
+                <!-- Сургучная печать -->
+                <div class="wax-seal wax-seal-pulse">
+                    <span class="font-serif font-bold text-emerald-deep text-xl tracking-tight">А&amp;Д</span>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="openInvitation()" class="btn-gold mt-10 px-8 py-3.5 rounded-full text-sm font-semibold tracking-widest uppercase flex items-center gap-2.5">
+            <span data-i18n="open_btn">Шақыруды ашу</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+        </button>
+
+        <p class="text-ivory/60 text-xs mt-4 tracking-wider">07 • 08 • 2027</p>
+    </div>
+
+    <!-- ================= ПЛАВАЮЩАЯ НАВИГАЦИЯ (ЯЗЫК И МУЗЫКА) ================= -->
+    <div id="floating-controls" class="fixed top-4 left-4 right-4 z-50 flex items-center justify-between pointer-events-none opacity-0 transition-opacity duration-700">
+        <!-- Кнопка музыки -->
+        <button id="music-toggle" onclick="toggleMusic()" class="pointer-events-auto flex items-center gap-2 bg-emerald-deep/90 hover:bg-emerald text-ivory border border-gold/60 rounded-full px-3.5 py-2 shadow-lg backdrop-blur-md transition-all" aria-label="Музыка">
+            <div id="music-bars" class="flex items-end gap-[2px] h-4">
+                <div class="music-bar"></div>
+                <div class="music-bar"></div>
+                <div class="music-bar"></div>
+            </div>
+            <span id="music-label" class="text-xs font-medium tracking-wide hidden sm:inline" data-i18n="music_on">Әуен</span>
+        </button>
+
+        <!-- Переключатель ҚАЗ / РУС -->
+        <div class="pointer-events-auto flex items-center bg-emerald-deep/90 border border-gold/60 rounded-full p-1 shadow-lg backdrop-blur-md">
+            <button onclick="setLanguage('kz')" class="lang-btn-kz px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 text-emerald-deep bg-gold">ҚАЗ</button>
+            <button onclick="setLanguage('ru')" class="lang-btn-ru px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 text-ivory">РУС</button>
+        </div>
+    </div>
+
+    <!-- ================= ОСНОВНОЙ КОНТЕНТ ================= -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+
+        <!-- 1. HERO СЕКЦИЯ -->
+        <section class="min-h-[92vh] flex flex-col items-center justify-center text-center pt-16 pb-10">
+            <div class="reveal">
+                <!-- Казахский узор над заголовком -->
+                <svg class="w-48 h-12 mx-auto text-gold mb-4" viewBox="0 0 240 50" fill="none">
+                    <path d="M120 25C132 8 150 10 150 25C150 36 138 40 132 32C128 27 132 22 136 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M120 25C108 8 90 10 90 25C90 36 102 40 108 32C112 27 108 22 104 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M15 25H80M160 25H225" stroke="currentColor" stroke-width="1.2"/>
+                    <circle cx="120" cy="25" r="4" fill="currentColor"/>
+                    <circle cx="80" cy="25" r="2.5" fill="currentColor"/>
+                    <circle cx="160" cy="25" r="2.5" fill="currentColor"/>
+                </svg>
+
+                <p class="uppercase tracking-[0.28em] text-emerald font-semibold text-xs sm:text-sm mb-6" data-i18n="hero_badge">
+                    Қыз ұзату тойына шақырамыз!
+                </p>
+
+                <!-- Имена -->
+                <div class="relative inline-block px-6 py-4">
+                    <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl font-bold text-emerald-deep leading-none tracking-tight">
+                        Айша
+                    </h1>
+                    <div class="flex items-center justify-center gap-4 my-2">
+                        <span class="h-[1px] w-12 bg-gold"></span>
+                        <span class="font-serif italic text-3xl sm:text-4xl gold-text font-semibold">&amp;</span>
+                        <span class="h-[1px] w-12 bg-gold"></span>
+                    </div>
+                    <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl font-bold text-emerald-deep leading-none tracking-tight">
+                        Даулет
+                    </h1>
+                </div>
+
+                <!-- Дата -->
+                <div class="mt-8 inline-flex flex-col items-center">
+                    <div class="border-y border-gold/70 py-2.5 px-8 flex items-center gap-4">
+                        <span class="font-serif text-2xl sm:text-3xl font-semibold text-burgundy tracking-[0.15em]">07 . 08 . 2027</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-emerald/80 tracking-[0.2em] uppercase mt-3" data-i18n="hero_city">
+                        Астана қаласы • Сенбі
+                    </p>
+                </div>
+
+                <!-- Стрелка вниз -->
+                <a href="#invitation" class="mt-14 inline-flex flex-col items-center text-gold hover:text-emerald transition-colors">
+                    <span class="text-[11px] uppercase tracking-widest mb-1" data-i18n="scroll_down">Төменге</span>
+                    <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. ОБРАЩЕНИЕ ОТ РОДИТЕЛЕЙ (ШАҚЫРУ СӨЗ) -->
+        <section id="invitation" class="py-10 reveal">
+            <div class="ornament-card rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
+                <!-- Декоративные уголки -->
+                <svg class="absolute top-3 left-3 w-8 h-8 text-gold/70" viewBox="0 0 40 40" fill="none">
+                    <path d="M2 38V10C2 5.5 5.5 2 10 2H38" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M8 22C8 14 14 8 22 8" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                <svg class="absolute top-3 right-3 w-8 h-8 text-gold/70 rotate-90" viewBox="0 0 40 40" fill="none">
+                    <path d="M2 38V10C2 5.5 5.5 2 10 2H38" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M8 22C8 14 14 8 22 8" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                <svg class="absolute bottom-3 left-3 w-8 h-8 text-gold/70 -rotate-90" viewBox="0 0 40 40" fill="none">
+                    <path d="M2 38V10C2 5.5 5.5 2 10 2H38" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M8 22C8 14 14 8 22 8" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                <svg class="absolute bottom-3 right-3 w-8 h-8 text-gold/70 rotate-180" viewBox="0 0 40 40" fill="none">
+                    <path d="M2 38V10C2 5.5 5.5 2 10 2H38" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M8 22C8 14 14 8 22 8" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emerald-deep mb-5" data-i18n="invite_title">
+                    Құрметті ағайын-туыс, дос-жарандар!
+                </h2>
+
+                <p class="text-sm sm:text-base text-gray-700 leading-relaxed max-w-xl mx-auto mb-6" data-i18n="invite_text">
+                    Сіздерді аяулы қызымыз Айшаның ұзату тойына арналған салтанатты дастарханымыздың қадірлі қонағы болуға шын жүректен шақырамыз! Қызымыздың жаңа өмір жолына ақ батаңызды беріп, осы қуанышты сәтті бізбен бірге бөлісіңіздер.
+                </p>
+
+                <div class="w-16 h-[1px] bg-gold mx-auto my-5"></div>
+
+                <p class="text-xs uppercase tracking-[0.2em] text-gold-dark font-semibold mb-1" data-i18n="hosts_label">
+                    Той иелері
+                </p>
+                <p class="font-serif text-2xl sm:text-3xl text-burgundy font-semibold" data-i18n="hosts_names">
+                    Айшаның ата-анасы
+                </p>
+            </div>
+        </section>
+
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <div class="flex justify-center py-6 reveal">
+            <svg class="w-40 h-8 text-gold" viewBox="0 0 200 40" fill="none">
+                <path d="M100 20C108 10 120 10 120 20C120 28 112 30 108 24C106 21 108 18 111 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M100 20C92 10 80 10 80 20C80 28 88 30 92 24C94 21 92 18 89 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M10 20H72M128 20H190" stroke="currentColor" stroke-width="1"/>
+                <circle cx="100" cy="20" r="3" fill="currentColor"/>
+            </svg>
+        </div>
+
+        <!-- 3. ТАЙМЕР ОБРАТНОГО ОТСЧЕТА -->
+        <section class="py-6 reveal text-center">
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emerald-deep mb-2" data-i18n="timer_title">
+                Тойға дейін қалды
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-500 uppercase tracking-widest mb-8" data-i18n="timer_sub">
+                7 тамыз 2027 жыл
+            </p>
+
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-lg mx-auto">
+                <div class="bg-emerald-deep text-ivory rounded-2xl p-3 sm:p-5 border border-gold/60 shadow-lg">
+                    <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-bold gold-text">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-wider text-ivory/80 mt-1" data-i18n="cd_days">Күн</div>
+                </div>
+                <div class="bg-emerald-deep text-ivory rounded-2xl p-3 sm:p-5 border border-gold/60 shadow-lg">
+                    <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-bold gold-text">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-wider text-ivory/80 mt-1" data-i18n="cd_hours">Сағат</div>
+                </div>
+                <div class="bg-emerald-deep text-ivory rounded-2xl p-3 sm:p-5 border border-gold/60 shadow-lg">
+                    <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-bold gold-text">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-wider text-ivory/80 mt-1" data-i18n="cd_minutes">Минут</div>
+                </div>
+                <div class="bg-emerald-deep text-ivory rounded-2xl p-3 sm:p-5 border border-gold/60 shadow-lg">
+                    <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-bold gold-text">00</div>
+                    <div class="text-[10px] sm:text-xs uppercase tracking-wider text-ivory/80 mt-1" data-i18n="cd_seconds">Секунд</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. МИНИ-КАЛЕНДАРЬ (АВГУСТ 2027) -->
+        <section class="py-10 reveal">
+            <div class="ornament-card rounded-3xl p-6 sm:p-10 max-w-md mx-auto text-center">
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-emerald-deep mb-1" data-i18n="cal_month">Тамыз 2027</p>
+                <p class="text-xs uppercase tracking-widest text-gold-dark mb-6" data-i18n="cal_time">Басталуы: 17:00</p>
+
+                <!-- Дни недели -->
+                <div id="cal-weekdays" class="grid grid-cols-7 gap-1 text-[11px] font-semibold text-emerald/70 mb-3">
+                    <!-- Заполняется через JS -->
+                </div>
+                <!-- Даты (1 августа 2027 — воскресенье) -->
+                <div id="cal-days" class="grid grid-cols-7 gap-y-2.5 gap-x-1 text-sm text-gray-700 items-center">
+                    <!-- Заполняется через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ПРОГРАММА ВЕЧЕРА (ТАЙМИНГ) -->
+        <section class="py-10 reveal">
+            <div class="text-center mb-10">
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emerald-deep mb-2" data-i18n="prog_title">
+                    Той бағдарламасы
+                </h2>
+                <div class="w-12 h-[2px] bg-gold mx-auto"></div>
+            </div>
+
+            <div class="relative max-w-xl mx-auto">
+                <!-- Вертикальная линия -->
+                <div class="absolute left-6 sm:left-1/2 top-2 bottom-2 w-[1.5px] bg-gold/50 sm:-translate-x-1/2"></div>
+
+                <!-- Событие 1 -->
+                <div class="relative flex items-start sm:items-center gap-5 sm:gap-0 mb-8">
+                    <div class="sm:w-1/2 sm:pr-10 sm:text-right order-2 sm:order-1">
+                        <span class="font-serif text-2xl font-bold text-burgundy">17:00</span>
+                        <h3 class="font-semibold text-emerald-deep text-base mt-0.5" data-i18n="p1_title">Қонақтарды қарсы алу</h3>
+                        <p class="text-xs text-gray-600 mt-1" data-i18n="p1_desc">Фуршет, фотоаймақ және жанды музыка</p>
+                    </div>
+                    <div class="relative z-10 w-12 h-12 shrink-0 rounded-full bg-emerald-deep border-2 border-gold text-gold flex items-center justify-center shadow-md order-1 sm:order-2 sm:mx-auto">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div class="hidden sm:block sm:w-1/2 order-3"></div>
+                </div>
+
+                <!-- Событие 2 -->
+                <div class="relative flex items-start sm:items-center gap-5 sm:gap-0 mb-8">
+                    <div class="hidden sm:block sm:w-1/2 order-1"></div>
+                    <div class="relative z-10 w-12 h-12 shrink-0 rounded-full bg-emerald-deep border-2 border-gold text-gold flex items-center justify-center shadow-md order-1 sm:order-2 sm:mx-auto">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                    </div>
+                    <div class="sm:w-1/2 sm:pl-10 order-2 sm:order-3">
+                        <span class="font-serif text-2xl font-bold text-burgundy">18:00</span>
+                        <h3 class="font-semibold text-emerald-deep text-base mt-0.5" data-i18n="p2_title">Тойдың ашылуы және Бата</h3>
+                        <p class="text-xs text-gray-600 mt-1" data-i18n="p2_desc">Салтанатты бастау және ақсақалдардың батасы</p>
+                    </div>
+                </div>
+
+                <!-- Событие 3 -->
+                <div class="relative flex items-start sm:items-center gap-5 sm:gap-0 mb-8">
+                    <div class="sm:w-1/2 sm:pr-10 sm:text-right order-2 sm:order-1">
+                        <span class="font-serif text-2xl font-bold text-burgundy">19:30</span>
+                        <h3 class="font-semibold text-emerald-deep text-base mt-0.5" data-i18n="p3_title">Құттықтаулар мен билер</h3>
+                        <p class="text-xs text-gray-600 mt-1" data-i18n="p3_desc">Ақ тілектер, мерекелік концерт және би</p>
+                    </div>
+                    <div class="relative z-10 w-12 h-12 shrink-0 rounded-full bg-emerald-deep border-2 border-gold text-gold flex items-center justify-center shadow-md order-1 sm:order-2 sm:mx-auto">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+                    </div>
+                    <div class="hidden sm:block sm:w-1/2 order-3"></div>
+                </div>
+
+                <!-- Событие 4 -->
+                <div class="relative flex items-start sm:items-center gap-5 sm:gap-0">
+                    <div class="hidden sm:block sm:w-1/2 order-1"></div>
+                    <div class="relative z-10 w-12 h-12 shrink-0 rounded-full bg-emerald-deep border-2 border-gold text-gold flex items-center justify-center shadow-md order-1 sm:order-2 sm:mx-auto">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    </div>
+                    <div class="sm:w-1/2 sm:pl-10 order-2 sm:order-3">
+                        <span class="font-serif text-2xl font-bold text-burgundy">22:00</span>
+                        <h3 class="font-semibold text-emerald-deep text-base mt-0.5" data-i18n="p4_title">Сыңсу және Ақ жол</h3>
+                        <p class="text-xs text-gray-600 mt-1" data-i18n="p4_desc">Қызды ақ жолмен шығарып салу рәсімі</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ЛОКАЦИЯ И ДРЕСС-КОД -->
+        <section class="py-10 grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+            <!-- Локация -->
+            <div class="ornament-card rounded-3xl p-7 text-center flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 mx-auto rounded-full bg-emerald/10 text-emerald-deep flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-emerald-deep mb-2" data-i18n="loc_title">Мекен-жайымыз</h3>
+                    <p class="font-semibold text-burgundy text-base mb-1" data-i18n="loc_venue">«Алтын Орда» мейрамханасы</p>
+                    <p class="text-sm text-gray-600 mb-6" data-i18n="loc_address">Астана қ., Мәңгілік Ел даңғылы, 10</p>
+                </div>
+                <a href="https://2gis.kz/astana/search/%D0%9C%D0%B0%D0%BD%D0%B3%D0%B8%D0%BB%D0%B8%D0%BA%20%D0%95%D0%BB%2010" target="_blank" rel="noopener" class="btn-gold inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <span data-i18n="loc_btn">2ГИС-тен ашу</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+
+            <!-- Дресс-код -->
+            <div class="ornament-card rounded-3xl p-7 text-center flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 mx-auto rounded-full bg-gold/20 text-gold-dark flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-emerald-deep mb-2" data-i18n="dress_title">Дресс-код</h3>
+                    <p class="text-sm text-gray-600 mb-6" data-i18n="dress_desc">Салтанатты немесе ұлттық нақыштағы киімдеріңізге қуанамыз</p>
+                </div>
+                <div class="flex items-center justify-center gap-4">
+                    <div class="flex flex-col items-center gap-1.5">
+                        <span class="w-10 h-10 rounded-full bg-emerald shadow-md border-2 border-white"></span>
+                        <span class="text-[10px] text-gray-500 uppercase" data-i18n="c_emerald">Зүмірет</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5">
+                        <span class="w-10 h-10 rounded-full bg-[#E5D5C0] shadow-md border-2 border-white"></span>
+                        <span class="text-[10px] text-gray-500 uppercase" data-i18n="c_beige">Сарғыш</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5">
+                        <span class="w-10 h-10 rounded-full bg-gold shadow-md border-2 border-white"></span>
+                        <span class="text-[10px] text-gray-500 uppercase" data-i18n="c_gold">Алтын</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5">
+                        <span class="w-10 h-10 rounded-full bg-burgundy shadow-md border-2 border-white"></span>
+                        <span class="text-[10px] text-gray-500 uppercase" data-i18n="c_burgundy">Қою қызыл</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. АНКЕТА ГОСТЯ (RSVP) -->
+        <section id="rsvp" class="py-10 reveal">
+            <div class="ornament-card rounded-3xl p-7 sm:p-10">
+                <div class="text-center mb-8">
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emerald-deep mb-2" data-i18n="rsvp_title">
+                        Қатысуыңызды растаңыз
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-600" data-i18n="rsvp_sub">
+                        Тойға дейін 1 тамызға дейін жауап беруіңізді сұраймыз
+                    </p>
+                </div>
+
+                <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="space-y-5 max-w-md mx-auto">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-1.5" data-i18n="label_name">Аты-жөніңіз</label>
+                        <input id="guest-name" type="text" required class="w-full px-4 py-3 rounded-xl bg-white/90 border border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent text-sm" placeholder="Мысалы: Асқар мен Мәдина">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-1.5" data-i18n="label_count">Қонақтар саны</label>
+                        <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-white/90 border border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                            <option value="4">4+</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-2" data-i18n="label_status">Қатысуыңыз</label>
+                        <div class="space-y-2.5 text-sm">
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-gold/40 bg-white/70 cursor-pointer hover:bg-cream transition-colors">
+                                <input type="radio" name="attendance" value="yes" checked class="accent-emerald w-4 h-4">
+                                <span data-i18n="opt_yes">Міндетті түрде барамын</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-gold/40 bg-white/70 cursor-pointer hover:bg-cream transition-colors">
+                                <input type="radio" name="attendance" value="couple" class="accent-emerald w-4 h-4">
+                                <span data-i18n="opt_couple">Жұбайыммен барамын</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-gold/40 bg-white/70 cursor-pointer hover:bg-cream transition-colors">
+                                <input type="radio" name="attendance" value="no" class="accent-emerald w-4 h-4">
+                                <span data-i18n="opt_no">Өкінішке орай, бара алмаймын</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-1.5" data-i18n="label_wish">Айша мен Даулетке тілегіңіз</label>
+                        <textarea id="guest-wish" rows="3" class="w-full px-4 py-3 rounded-xl bg-white/90 border border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold text-sm" placeholder="Ақ тілегіңізді осында жазыңыз..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-gold w-full py-3.5 rounded-full text-sm font-semibold uppercase tracking-widest mt-2" data-i18n="btn_submit">
+                        Жауапты жіберу
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 8. СТЕНА ПОЖЕЛАНИЙ ГОСТЕЙ -->
+        <section class="py-8 reveal">
+            <div class="text-center mb-6">
+                <h2 class="font-serif text-3xl font-semibold text-emerald-deep" data-i18n="wishes_title">Қонақтардың тілектері</h2>
+                <div class="w-12 h-[1.5px] bg-gold mx-auto mt-2"></div>
+            </div>
+            <div id="wishes-wall" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Заполняется через JS -->
+            </div>
+        </section>
+
+        <!-- 9. ФУТЕР -->
+        <footer class="pt-12 pb-8 text-center reveal">
+            <svg class="w-36 h-8 mx-auto text-gold mb-4" viewBox="0 0 200 40" fill="none">
+                <path d="M100 20C108 10 120 10 120 20C120 28 112 30 108 24C106 21 108 18 111 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M100 20C92 10 80 10 80 20C80 28 88 30 92 24C94 21 92 18 89 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M15 20H72M128 20H185" stroke="currentColor" stroke-width="1"/>
+                <circle cx="100" cy="20" r="3" fill="currentColor"/>
+            </svg>
+            <p class="font-serif italic text-xl sm:text-2xl text-emerald-deep" data-i18n="footer_text">
+                Ізгі ниетпен, Айшаның ата-анасы
+            </p>
+            <p class="text-xs text-gray-400 tracking-widest mt-3 uppercase">Айша &amp; Даулет • 07.08.2027</p>
+        </footer>
+
+    </main>
+
+    <!-- ================= МОДАЛЬНОЕ ОКНО БЛАГОДАРНОСТИ ================= -->
+    <div id="thank-modal" class="fixed inset-0 z-[110] bg-emerald-deep/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-ivory border-2 border-gold rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl transform transition-all scale-95 opacity-0" id="thank-modal-box">
+            <div class="w-16 h-16 mx-auto rounded-full bg-gold/20 text-gold-dark flex items-center justify-center mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="font-serif text-3xl font-bold text-emerald-deep mb-2" data-i18n="modal_title">Рахмет!</h3>
+            <p class="text-sm text-gray-600 mb-6" data-i18n="modal_desc">Жауабыңыз қабылданды. Сізді тойымызда асыға күтеміз!</p>
+            <button onclick="closeModal()" class="btn-gold px-8 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest" data-i18n="modal_btn">Жабу</button>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        /* -------------------- 1. СЛОВАРЬ ПЕРЕВОДОВ (ҚАЗ / РУС) -------------------- */
+        const translations = {
+            kz: {
+                splash_subtitle: "Құрметті қонақ, сізге арналған шақыру",
+                open_btn: "Шақыруды ашу",
+                music_on: "Әуен",
+                hero_badge: "Қыз ұзату тойына шақырамыз!",
+                hero_city: "Астана қаласы • Сенбі",
+                scroll_down: "Төменге",
+                invite_title: "Құрметті ағайын-туыс, дос-жарандар!",
+                invite_text: "Сіздерді аяулы қызымыз Айшаның ұзату тойына арналған салтанатты дастарханымыздың қадірлі қонағы болуға шын жүректен шақырамыз! Қызымыздың жаңа өмір жолына ақ батаңызды беріп, осы қуанышты сәтті бізбен бірге бөлісіңіздер.",
+                hosts_label: "Той иелері",
+                hosts_names: "Айшаның ата-анасы",
+                timer_title: "Тойға дейін қалды",
+                timer_sub: "7 тамыз 2027 жыл",
+                cd_days: "Күн",
+                cd_hours: "Сағат",
+                cd_minutes: "Минут",
+                cd_seconds: "Секунд",
+                cal_month: "Тамыз 2027",
+                cal_time: "Басталуы: 17:00",
+                weekdays: ["Дс", "Сс", "Ср", "Бс", "Жм", "Сб", "Жк"],
+                prog_title: "Той бағдарламасы",
+                p1_title: "Қонақтарды қарсы алу",
+                p1_desc: "Фуршет, фотоаймақ және жанды музыка",
+                p2_title: "Тойдың ашылуы және Бата",
+                p2_desc: "Салтанатты бастау және ақсақалдардың батасы",
+                p3_title: "Құттықтаулар мен билер",
+                p3_desc: "Ақ тілектер, мерекелік концерт және би",
+                p4_title: "Сыңсу және Ақ жол",
+                p4_desc: "Қызды ақ жолмен шығарып салу рәсімі",
+                loc_title: "Мекен-жайымыз",
+                loc_venue: "«Алтын Орда» мейрамханасы",
+                loc_address: "Астана қ., Мәңгілік Ел даңғылы, 10",
+                loc_btn: "2ГИС-тен ашу",
+                dress_title: "Дресс-код",
+                dress_desc: "Салтанатты немесе ұлттық нақыштағы киімдеріңізге қуанамыз",
+                c_emerald: "Зүмірет",
+                c_beige: "Сарғыш",
+                c_gold: "Алтын",
+                c_burgundy: "Қою қызыл",
+                rsvp_title: "Қатысуыңызды растаңыз",
+                rsvp_sub: "Тойға дейін 1 тамызға дейін жауап беруіңізді сұраймыз",
+                label_name: "Аты-жөніңіз",
+                name_placeholder: "Мысалы: Асқар мен Мәдина",
+                label_count: "Қонақтар саны",
+                label_status: "Қатысуыңыз",
+                opt_yes: "Міндетті түрде барамын",
+                opt_couple: "Жұбайыммен барамын",
+                opt_no: "Өкінішке орай, бара алмаймын",
+                label_wish: "Айша мен Даулетке тілегіңіз",
+                wish_placeholder: "Ақ тілегіңізді осында жазыңыз...",
+                btn_submit: "Жауапты жіберу",
+                wishes_title: "Қонақтардың тілектері",
+                footer_text: "Ізгі ниетпен, Айшаның ата-анасы",
+                modal_title: "Рахмет!",
+                modal_desc: "Жауабыңыз қабылданды. Сізді тойымызда асыға күтеміз!",
+                modal_btn: "Жабу"
+            },
+            ru: {
+                splash_subtitle: "Дорогой гость, приглашение для вас",
+                open_btn: "Открыть приглашение",
+                music_on: "Звук",
+                hero_badge: "Приглашаем на Қыз ұзату!",
+                hero_city: "Город Астана • Суббота",
+                scroll_down: "Вниз",
+                invite_title: "Дорогие родные, близкие и друзья!",
+                invite_text: "От всего сердца приглашаем вас стать почётными гостями торжества, посвящённого проводам нашей любимой дочери Айши! Разделите с нами этот светлый и трогательный день и подарите ей своё доброе благословение на новом жизненном пути.",
+                hosts_label: "С любовью приглашают",
+                hosts_names: "Родители Айши",
+                timer_title: "До торжества осталось",
+                timer_sub: "7 августа 2027 года",
+                cd_days: "Дней",
+                cd_hours: "Часов",
+                cd_minutes: "Минут",
+                cd_seconds: "Секунд",
+                cal_month: "Август 2027",
+                cal_time: "Начало: 17:00",
+                weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+                prog_title: "Программа вечера",
+                p1_title: "Сбор гостей",
+                p1_desc: "Фуршет, фотозона и живая музыка",
+                p2_title: "Открытие тоя и Бата",
+                p2_desc: "Торжественное начало и благословение старших",
+                p3_title: "Поздравления и музыка",
+                p3_desc: "Тёплые пожелания, концертная программа и танцы",
+                p4_title: "Сыңсу и Ақ жол",
+                p4_desc: "Традиционный обряд проводов невесты",
+                loc_title: "Место проведения",
+                loc_venue: "Ресторан «Алтын Орда»",
+                loc_address: "г. Астана, пр. Мангилик Ел, 10",
+                loc_btn: "Открыть в 2ГИС",
+                dress_title: "Дресс-код",
+                dress_desc: "Будем рады элегантным нарядам или образам в национальном стиле",
+                c_emerald: "Изумруд",
+                c_beige: "Бежевый",
+                c_gold: "Золотой",
+                c_burgundy: "Бордовый",
+                rsvp_title: "Подтвердите присутствие",
+                rsvp_sub: "Пожалуйста, ответьте до 1 августа 2027 года",
+                label_name: "Ваше имя",
+                name_placeholder: "Например: Аскар и Мадина",
+                label_count: "Количество гостей",
+                label_status: "Присутствие",
+                opt_yes: "Обязательно буду",
+                opt_couple: "Буду с супругом(ой)",
+                opt_no: "К сожалению, не смогу",
+                label_wish: "Пожелание для Айши и Даулета",
+                wish_placeholder: "Напишите тёплые слова для невесты...",
+                btn_submit: "Отправить ответ",
+                wishes_title: "Пожелания гостей",
+                footer_text: "С любовью и уважением, семья Айши",
+                modal_title: "Спасибо!",
+                modal_desc: "Ваш ответ принят. С нетерпением ждём вас на нашем празднике!",
+                modal_btn: "Закрыть"
+            }
+        };
+
+        let currentLang = 'kz';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru';
+
+            // Обновление всех текстовых элементов
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Обновление плейсхолдеров
+            const nameInput = document.getElementById('guest-name');
+            const wishInput = document.getElementById('guest-wish');
+            if (nameInput) nameInput.placeholder = translations[lang].name_placeholder;
+            if (wishInput) wishInput.placeholder = translations[lang].wish_placeholder;
+
+            // Стили кнопок переключателя
+            document.querySelectorAll('.lang-btn-kz').forEach(btn => {
+                btn.className = lang === 'kz'
+                    ? 'lang-btn-kz px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 text-emerald-deep bg-gold'
+                    : 'lang-btn-kz px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 text-ivory';
+            });
+            document.querySelectorAll('.lang-btn-ru').forEach(btn => {
+                btn.className = lang === 'ru'
+                    ? 'lang-btn-ru px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 text-emerald-deep bg-gold'
+                    : 'lang-btn-ru px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 text-ivory';
+            });
+
+            renderCalendar();
+        }
+
+        /* -------------------- 2. ОТКРЫТИЕ КОНВЕРТА -------------------- */
+        let isOpened = false;
+        function openInvitation() {
+            if (isOpened) return;
+            isOpened = true;
+
+            const env = document.getElementById('envelope-trigger');
+            const splash = document.getElementById('splash-screen');
+            const controls = document.getElementById('floating-controls');
+
+            env.classList.add('open');
+            startSparkles();
+
+            setTimeout(() => {
+                splash.classList.add('opened');
+                document.body.classList.remove('locked');
+                controls.classList.remove('opacity-0');
+                observeElements();
+            }, 650);
+        }
+
+        /* -------------------- 3. МЯГКАЯ МЕЛОДИЯ (WEB AUDIO API) -------------------- */
+        let audioCtx = null;
+        let musicInterval = null;
+        let isPlaying = false;
+
+        // Пентатоника (красивое звучание в восточном/казахском духе)
+        const melodyNotes = [293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63];
+        let noteIdx = 0;
+
+        function playSoftNote(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.035, audioCtx.currentTime + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.85);
+        }
+
+        function toggleMusic() {
+            const bars = document.getElementById('music-bars');
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (isPlaying) {
+                clearInterval(musicInterval);
+                isPlaying = false;
+                bars.classList.remove('music-playing');
+            } else {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                isPlaying = true;
+                bars.classList.add('music-playing');
+                playSoftNote(melodyNotes[noteIdx % melodyNotes.length]);
+                noteIdx++;
+                musicInterval = setInterval(() => {
+                    playSoftNote(melodyNotes[noteIdx % melodyNotes.length]);
+                    noteIdx++;
+                }, 1100);
+            }
+        }
+
+        /* -------------------- 4. ТАЙМЕР ДО 7 АВГУСТА 2027 -------------------- */
+        const targetDate = new Date('2027-08-07T17:00:00+05:00').getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* -------------------- 5. КАЛЕНДАРЬ (АВГУСТ 2027) -------------------- */
+        function renderCalendar() {
+            const weekdaysEl = document.getElementById('cal-weekdays');
+            const daysEl = document.getElementById('cal-days');
+
+            weekdaysEl.innerHTML = translations[currentLang].weekdays
+                .map(d => `<div>${d}</div>`).join('');
+
+            // 1 августа 2027 — воскресенье (6 пустых ячеек с Пн по Сб)
+            let html = '';
+            for (let i = 0; i < 6; i++) {
+                html += `<div></div>`;
+            }
+            for (let day = 1; day <= 31; day++) {
+                if (day === 7) {
+                    html += `
+                        <div class="flex items-center justify-center">
+                            <span class="date-ring w-8 h-8 rounded-full bg-gold text-emerald-deep font-bold flex items-center justify-center shadow-md">
+                                7
+                            </span>
+                        </div>`;
+                } else {
+                    html += `<div class="py-1">${day}</div>`;
+                }
+            }
+            daysEl.innerHTML = html;
+        }
+        renderCalendar();
+
+        /* -------------------- 6. СТЕНА ПОЖЕЛАНИЙ И RSVP -------------------- */
+        const defaultWishes = [
+            { name: "Бауыржан & Айнұр", text: "Айша мен Даулет, бақытты болыңыздар! Шаңырақтарыңыз биік болсын." },
+            { name: "Семья Серикбаевых", text: "Счастья, любви и бесконечного тепла вашей будущей семье! Поздравляем от всей души." }
+        ];
+
+        function getWishes() {
+            try {
+                const stored = localStorage.getItem('qyz_uzatu_wishes');
+                return stored ? JSON.parse(stored) : defaultWishes;
+            } catch {
+                return defaultWishes;
+            }
+        }
+
+        function renderWishes() {
+            const wall = document.getElementById('wishes-wall');
+            const wishes = getWishes();
+            wall.innerHTML = wishes.map(w => `
+                <div class="ornament-card rounded-2xl p-5">
+                    <p class="text-sm text-gray-700 italic leading-relaxed mb-3">«${escapeHtml(w.text)}»</p>
+                    <p class="text-xs font-semibold text-emerald-deep uppercase tracking-wider">— ${escapeHtml(w.name)}</p>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function handleRsvpSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            const wish = document.getElementById('guest-wish').value.trim();
+
+            if (wish) {
+                const wishes = getWishes();
+                wishes.unshift({ name, text: wish });
+                try {
+                    localStorage.setItem('qyz_uzatu_wishes', JSON.stringify(wishes.slice(0, 12)));
+                } catch {}
+                renderWishes();
+            }
+
+            e.target.reset();
+            openModal();
+            burstConfetti();
+        }
+
+        function openModal() {
+            const modal = document.getElementById('thank-modal');
+            const box = document.getElementById('thank-modal-box');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+                box.classList.add('scale-100', 'opacity-100');
+            }, 20);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('thank-modal');
+            const box = document.getElementById('thank-modal-box');
+            box.classList.remove('scale-100', 'opacity-100');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        renderWishes();
+
+        /* -------------------- 7. АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ -------------------- */
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        /* -------------------- 8. ЗОЛОТЫЕ ИСКРЫ И КОНФЕТТИ (CANVAS) -------------------- */
+        const canvas = document.getElementById('sparkles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let sparklesStarted = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createParticle(isConfetti = false) {
+            const colors = ['#C5A059', '#E3C888', '#0E4234', '#6B1F2A', '#FFFFFF'];
+            return {
+                x: isConfetti ? canvas.width / 2 : Math.random() * canvas.width,
+                y: isConfetti ? canvas.height / 2 : -10,
+                size: isConfetti ? Math.random() * 6 + 4 : Math.random() * 3.5 + 1.5,
+                speedY: isConfetti ? (Math.random() - 0.5) * 10 - 3 : Math.random() * 0.9 + 0.35,
+                speedX: isConfetti ? (Math.random() - 0.5) * 12 : (Math.random() - 0.5) * 0.5,
+                opacity: isConfetti ? 1 : Math.random() * 0.55 + 0.25,
+                color: isConfetti ? colors[Math.floor(Math.random() * colors.length)] : '#C5A059',
+                isConfetti,
+                life: isConfetti ? 100 : Infinity,
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.08
+            };
+        }
+
+        function startSparkles() {
+            if (sparklesStarted) return;
+            sparklesStarted = true;
+            for (let i = 0; i < 24; i++) {
+                const p = createParticle(false);
+                p.y = Math.random() * canvas.height;
+                particles.push(p);
+            }
+            animateParticles();
+        }
+
+        function burstConfetti() {
+            for (let i = 0; i < 55; i++) {
+                particles.push(createParticle(true));
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.rotation += p.rotSpeed;
+
+                if (p.isConfetti) {
+                    p.speedY += 0.25; // гравитация
+                    p.life--;
+                    p.opacity = Math.max(0, p.life / 100);
+                    if (p.life <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                } else {
+                    if (p.y > canvas.height + 10) {
+                        p.y = -10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.opacity;
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.fillStyle = p.color;
+                if (p.isConfetti) {
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+    </script>
+</body>
+</html>
